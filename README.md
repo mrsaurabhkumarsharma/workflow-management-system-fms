@@ -1,41 +1,16 @@
 # Workflow Management System (FMS)
 
-An end-to-end workflow planning system built at **Abhaya International** and connected to accounting, so work and money are tracked in the same place.
+End-to-end workflow planning: standard stages, live status of every order, and a hook for accounting once an order reaches invoicing.
 
-> The source code is not public. This repository documents how the system works. A live walkthrough is available on request.
+> **Demo project.** `data/workflow.json` holds made-up sample orders. This is a small demo of the stage logic, not production code. A real system would keep state in a database or Google Sheet.
 
-## The problem
+## Rules
+- Stages are fixed: Enquiry, Quotation, Order, Production, Dispatch, Invoice.
+- An order can only move to the next stage, never skip one.
+- Every move is appended to the order history.
 
-Each department ran its own process in its own way. Managers could not see where a job was stuck, and the accounts team learned about work only after it was finished.
-
-## Features
-
-- **Standard process stages** for every department: Plan, Approve, Execute, Account, Close
-- **Live status** of every task, so managers see where each job is at any moment
-- **Planned vs actual** time at each stage, so delays show up early
-- **Integrated with the accounting workflow**: the Account stage feeds the accounts team directly
-
-## How it works
-
+## Run
 ```
-Plan  ->  Approve  ->  Execute  ->  Account  ->  Close
-  |          |            |            |           |
-  +----------+------------+------------+-----------+
-                 live status and stage timestamps
-                              |
-                              v
-                 Manager view: open jobs, stage, delays
+python fms.py
+python -m unittest discover -s tests
 ```
-
-## Tech stack
-
-Google Apps Script, Google Sheets, process design, accounting workflow integration
-
-## My role
-
-I mapped each department's process, designed the standard stages, and built the system and its link to accounting.
-
-## Author
-
-**Saurabh Kumar Sharma**, Automation Specialist  
-[Portfolio](https://mrsaurabhkumarsharma.github.io) · [LinkedIn](https://www.linkedin.com/in/saurabh-sharma-7aa432416) · mrsaurabhkumarsharma@gmail.com
