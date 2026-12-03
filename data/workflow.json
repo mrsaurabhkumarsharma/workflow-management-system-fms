@@ -1,0 +1,7 @@
+{
+  "stages": ["Enquiry", "Quotation", "Order", "Production", "Dispatch", "Invoice"],
+  "orders": [
+    {"id": "ORD-001", "customer": "Sample Customer A", "stage": "Production", "history": ["Enquiry", "Quotation", "Order", "Production"]},
+    {"id": "ORD-002", "customer": "Demo Customer B", "stage": "Quotation", "history": ["Enquiry", "Quotation"]}
+  ]
+}
